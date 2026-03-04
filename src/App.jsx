@@ -1,5 +1,5 @@
 import {GridComponent, ColumnsDirective,ColumnDirective, 
-  Inject, Page} from '@syncfusion/ej2-react-grids';
+  Inject, Page, Sort, Filter } from '@syncfusion/ej2-react-grids';
 import './App.css'
 import {DataManager, ODataV4Adaptor} from '@syncfusion/ej2-data';
 
@@ -9,7 +9,8 @@ function App() {
     adaptor: new ODataV4Adaptor()
   });
   return (<div style={{padding:"20px"}}>
-    <GridComponent dataSource={data} allowPaging={true} pageSettings={{pageSize: 5}}>
+    <GridComponent dataSource={data} allowPaging={true} pageSettings={{pageSize: 5}}
+      allowSorting={true} allowFiltering={true}>
       <ColumnsDirective>       
         <ColumnDirective field='OrderID' headerText='Order ID' width='100' 
         textAlign="Right" />
